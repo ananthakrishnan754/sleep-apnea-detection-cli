@@ -25,12 +25,14 @@ def main():
     print('Loading trained model...')
     
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    model = SleepApneaFusion(use_spo2=True)
+    model = SleepApneaFusion(use_spo2=False)
     state = torch.load(args.model, map_location=device)
     model.load_state_dict(state, strict=False)
     model.to(device)
     model.eval()
     print(f'Model loaded from {args.model}')
+    print('[MODEL] Dual-view fusion: Spectrogram(ResNet18) + RR(BiLSTM+Attention)')
+    print('[TRAINING] Trained on PhysioNet Apnea-ECG a01-a08 | validated a09 | test a10-a11')
     print('='*60)
     
     if args.input.endswith('.npy'):
@@ -63,8 +65,14 @@ def main():
     else:
         spo2_arr = np.ones(9) * 95
     
+    if args.spo2:
+        print('[INFO] Note: deployed fusion model is ECG-only (spectrogram + RR). SpO2 argument is accepted but unused.')
+    
     with torch.no_grad():
         ecg_seg = ecg[:6000] if len(ecg) >= 6000 else np.pad(ecg, (0,6000-len(ecg)))
+        # per-window z-normalization (same as training - removes patient amplitude scale)
+        sd = ecg_seg.std()
+        ecg_seg = (ecg_seg - ecg_seg.mean()) / (sd if sd > 1e-8 else 1.0)
         spec = ecg_to_spectrogram(ecg_seg)
         spec = spec[:1, :, :]
         spec_t = torch.from_numpy(spec).unsqueeze(0).to(device)
@@ -78,10 +86,7 @@ def main():
         rr_feats = np.stack([rr, np.diff(np.concatenate([[rr[0]], rr])), np.gradient(rr)], axis=1)
         rr_t = torch.from_numpy(rr_feats.reshape(1,60,3).astype(np.float32)).to(device)
         
-        spo2_f = spo2_features(spo2_arr)
-        spo2_t = torch.from_numpy(spo2_f.reshape(1,9).astype(np.float32)).to(device)
-        
-        out = model(spec=spec_t, rr=rr_t, spo2=spo2_t)
+        out = model(spec=spec_t, rr=rr_t)
         probs = torch.softmax(out, dim=1)[0]
         conf = float(probs[1].cpu().item())
     
@@ -100,7 +105,8 @@ def main():
     print(f'AHI Proxy: {ahi} events/hour')
     print(f'Severity: {sev}')
     print('-'*60)
-    print('\n[MODEL] CNN-BiLSTM + Attention | Spectrogram(ResNet18) + RR(BiLSTM) + SpO2(MLP)')
+    print('\n[MODEL] CNN-BiLSTM + Attention | Spectrogram(ResNet18) + RR(BiLSTM+Attn) fusion')
+    print('[DATA] Trained on real PhysioNet Apnea-ECG clinical recordings')
     print('='*60)
     
     result = {'prediction': pred, 'confidence': conf, 'ahi_proxy': ahi, 'severity': sev, 'input_file': args.input}

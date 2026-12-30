@@ -1,0 +1,22 @@
+{
+  "a10": {
+    "n_windows": 516,
+    "apnea": 99,
+    "auc": 0.8043,
+    "acc": 0.7403,
+    "mean_conf_apnea_min": 0.659,
+    "mean_conf_normal_min": 0.297
+  },
+  "a11": {
+    "n_windows": 466,
+    "apnea": 222,
+    "auc": 0.7639,
+    "acc": 0.5987,
+    "mean_conf_apnea_min": 0.255,
+    "mean_conf_normal_min": 0.07
+  },
+  "combined": {
+    "auc": 0.6608,
+    "n_windows": 982
+  }
+}

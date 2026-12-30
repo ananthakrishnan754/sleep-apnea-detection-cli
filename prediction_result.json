@@ -1,0 +1,8 @@
+{
+  "record": "a11",
+  "n_windows": 466,
+  "ahi_pred_threshold": 6.051502145922747,
+  "ahi_pred_meanconf": 9.480208783675485,
+  "verdict": "APNEA SCREENED POSITIVE",
+  "ahi_true": 28.583690987124466
+}

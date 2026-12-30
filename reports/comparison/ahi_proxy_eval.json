@@ -1,0 +1,14 @@
+{
+  "a10": {
+    "ahi_true": 11.5,
+    "ahi_pred": 19.9,
+    "abs_err": 8.4,
+    "verdict_match": true
+  },
+  "a11": {
+    "ahi_true": 28.6,
+    "ahi_pred": 6.1,
+    "abs_err": 22.5,
+    "verdict_match": true
+  }
+}

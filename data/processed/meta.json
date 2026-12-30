@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "record": "a01",
+      "split": "train",
+      "windows": 489,
+      "apnea": 470
+    },
+    {
+      "record": "a02",
+      "split": "train",
+      "windows": 528,
+      "apnea": 420
+    },
+    {
+      "record": "a03",
+      "split": "train",
+      "windows": 519,
+      "apnea": 246
+    },
+    {
+      "record": "a04",
+      "split": "train",
+      "windows": 492,
+      "apnea": 453
+    },
+    {
+      "record": "a05",
+      "split": "train",
+      "windows": 453,
+      "apnea": 276
+    },
+    {
+      "record": "a06",
+      "split": "train",
+      "windows": 509,
+      "apnea": 206
+    },
+    {
+      "record": "a07",
+      "split": "train",
+      "windows": 510,
+      "apnea": 321
+    },
+    {
+      "record": "a08",
+      "split": "train",
+      "windows": 500,
+      "apnea": 189
+    },
+    {
+      "record": "a09",
+      "split": "val",
+      "windows": 495,
+      "apnea": 381
+    },
+    {
+      "record": "a10",
+      "split": "test",
+      "windows": 516,
+      "apnea": 99
+    },
+    {
+      "record": "a11",
+      "split": "test",
+      "windows": 466,
+      "apnea": 222
+    }
+  ],
+  "split_map": {
+    "train": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08"
+    ],
+    "val": [
+      "a09"
+    ],
+    "test": [
+      "a10",
+      "a11"
+    ]
+  },
+  "total": 5477,
+  "apnea": 3283,
+  "normal": 2194
+}

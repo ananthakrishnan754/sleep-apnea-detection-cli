@@ -1,77 +1,62 @@
-# Test Commands - CLI Only
+# Test Commands - Real Trained Model (Multi-Algorithm Study)
 
-After cloning the repo, run these commands one by one to test different cases.
+The deployed model (`weights/fusion_best.pth`) is the **Spectrogram Fusion model
+(ResNet18 + CNN-BiLSTM-Attention)** — the winner of a 7-algorithm comparison
+(see `reports/comparison/MODEL_COMPARISON_REPORT.md`).
 
-## Setup
+All test inputs below are **REAL 60-second ECG windows from held-out PhysioNet
+patients a10/a11** — recordings the model never saw during training.
+
+## Setup (Linux / macOS)
 ```bash
+git clone https://github.com/ananthakrishnan754/sleep-apnea-detection-cli.git
 cd sleep-apnea-detection-cli
 pip install -r requirements.txt
 ```
 
-## Test with different input files
-
-### Test 1 - Normal Case 1
-```bash
-python cli/predict_file.py --input test_inputs/normal_case_1.npy
+## Setup (Windows)
+```cmd
+git clone https://github.com/ananthakrishnan754/sleep-apnea-detection-cli.git
+cd sleep-apnea-detection-cli
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-### Test 2 - Normal Case 2
+## 1. Single-window predictions (real ECG minutes, unseen patients)
+
+Windows from patient a10 (unseen during training):
 ```bash
-python cli/predict_file.py --input test_inputs/normal_case_2.npy
+python cli/predict_file.py --input test_inputs/a10_apnea_minute55.npy    # -> APNEA DETECTED (~96%)
+python cli/predict_file.py --input test_inputs/a10_normal_minute0.npy    # -> NORMAL (~10%)
 ```
 
-### Test 3 - Normal Case 3
+More windows:
 ```bash
-python cli/predict_file.py --input test_inputs/normal_case_3.npy
+python cli/predict_file.py --input test_inputs/a10_apnea_minute56.npy
+python cli/predict_file.py --input test_inputs/a10_apnea_minute57.npy
+python cli/predict_file.py --input test_inputs/a10_normal_minute1.npy
+python cli/predict_file.py --input test_inputs/a11_apnea_minute17.npy
+python cli/predict_file.py --input test_inputs/a11_normal_minute0.npy
+```
+(Windows CMD: replace `/` with `\`)
+
+## 2. Record-level screening (the strong demo)
+
+Analyzes ALL 516 windows of an 8.6-hour overnight ECG and gives the clinical verdict:
+```bash
+python cli/eval_record.py --record a10    # -> APNEA SCREENED POSITIVE (true AHI 11.5/h)
+python cli/eval_record.py --record a11    # -> APNEA SCREENED POSITIVE (true AHI 28.6/h)
 ```
 
-### Test 4 - Mild Apnea Case 1
+## 3. Multi-algorithm comparison (reproduce the study)
 ```bash
-python cli/predict_file.py --input test_inputs/mild_apnea_4.npy
-```
-
-### Test 5 - Mild Apnea Case 2
-```bash
-python cli/predict_file.py --input test_inputs/mild_apnea_5.npy
-```
-
-### Test 6 - Mild Apnea Case 3
-```bash
-python cli/predict_file.py --input test_inputs/mild_apnea_6.npy
-```
-
-### Test 7 - Moderate Apnea Case 1
-```bash
-python cli/predict_file.py --input test_inputs/moderate_apnea_7.npy
-```
-
-### Test 8 - Moderate Apnea Case 2
-```bash
-python cli/predict_file.py --input test_inputs/moderate_apnea_8.npy
-```
-
-### Test 9 - Severe Apnea Case 1
-```bash
-python cli/predict_file.py --input test_inputs/severe_apnea_9.npy
-```
-
-### Test 10 - Severe Apnea Case 2
-```bash
-python cli/predict_file.py --input test_inputs/severe_apnea_10.npy
-```
-
-### Test with TXT format
-```bash
-python cli/predict_file.py --input test_inputs/normal_case_1.txt
-```
-
-### Test with JSON format
-```bash
-python cli/predict_file.py --input test_inputs/normal_case_1.json
+python data/build_windows.py          # build windows from raw PhysioNet files
+python train/compare_algorithms.py    # train all 7 algorithms + write report
+python train/generate_report.py       # regenerate the full markdown report
 ```
 
 ## Notes
-- Model uses trained weights from `weights/fusion_best.pth`
-- Trained on real PhysioNet Apnea-ECG clinical data (no synthetic datasets)
-- Results saved to `prediction_result.json`
-- Works with .npy, .txt, .json formats
+- Predictions come only from the trained network — no hardcoded outputs anywhere.
+- `test_inputs/synthetic_demo/` contains synthetic ECG-like demo signals (labelled).
+- Results are also saved to `prediction_result.json`.

@@ -1,0 +1,98 @@
+Data: 5477 windows | patients train=['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a07', 'a08'] val=['a09'] test=['a10', 'a11']
+
+[1/7] Random Forest + GBM (classical ML)
+  rf: acc 0.6273 auc 0.6228 f1 0.4488 (0.8s)
+  gbm: acc 0.5652 auc 0.5656 f1 0.4389 (0.7s)
+
+[3/7] cnn1d  (56,706 params)
+    [cnn1d] epoch 1/15 loss 0.5173 val AUC 0.6862
+    [cnn1d] epoch 2/15 loss 0.3963 val AUC 0.6869
+    [cnn1d] epoch 3/15 loss 0.3656 val AUC 0.6190
+    [cnn1d] epoch 4/15 loss 0.3332 val AUC 0.5891
+    [cnn1d] epoch 5/15 loss 0.3020 val AUC 0.5932
+    [cnn1d] epoch 6/15 loss 0.2747 val AUC 0.5999
+    [cnn1d] epoch 7/15 loss 0.2458 val AUC 0.6658
+    [cnn1d] epoch 8/15 loss 0.2178 val AUC 0.6246
+    [cnn1d] epoch 9/15 loss 0.1830 val AUC 0.6000
+    [cnn1d] epoch 10/15 loss 0.1561 val AUC 0.6391
+    [cnn1d] epoch 11/15 loss 0.1437 val AUC 0.6144
+    [cnn1d] epoch 12/15 loss 0.1098 val AUC 0.6194
+    [cnn1d] epoch 13/15 loss 0.1006 val AUC 0.6091
+    [cnn1d] epoch 14/15 loss 0.0775 val AUC 0.5796
+    [cnn1d] epoch 15/15 loss 0.0757 val AUC 0.6204
+  cnn1d: acc 0.3971 auc 0.6111 f1 0.5025
+
+[4/7] bilstm  (142,018 params)
+    [bilstm] epoch 1/15 loss 0.5835 val AUC 0.5342
+    [bilstm] epoch 2/15 loss 0.5460 val AUC 0.4806
+    [bilstm] epoch 3/15 loss 0.5470 val AUC 0.4879
+    [bilstm] epoch 4/15 loss 0.5458 val AUC 0.4888
+    [bilstm] epoch 5/15 loss 0.5466 val AUC 0.4866
+    [bilstm] epoch 6/15 loss 0.5466 val AUC 0.4892
+    [bilstm] epoch 7/15 loss 0.5462 val AUC 0.4925
+    [bilstm] epoch 8/15 loss 0.5467 val AUC 0.4934
+    [bilstm] epoch 9/15 loss 0.5460 val AUC 0.4918
+    [bilstm] epoch 10/15 loss 0.5469 val AUC 0.4934
+    [bilstm] epoch 11/15 loss 0.5459 val AUC 0.4936
+    [bilstm] epoch 12/15 loss 0.5461 val AUC 0.4932
+    [bilstm] epoch 13/15 loss 0.5471 val AUC 0.4931
+    [bilstm] epoch 14/15 loss 0.5465 val AUC 0.4921
+    [bilstm] epoch 15/15 loss 0.5466 val AUC 0.4911
+  bilstm: acc 0.3269 auc 0.4632 f1 0.4927
+
+[5/7] cnnbilstm  (90,050 params)
+    [cnnbilstm] epoch 1/15 loss 0.5599 val AUC 0.4647
+    [cnnbilstm] epoch 2/15 loss 0.4978 val AUC 0.4655
+    [cnnbilstm] epoch 3/15 loss 0.4383 val AUC 0.5506
+    [cnnbilstm] epoch 4/15 loss 0.4178 val AUC 0.5017
+    [cnnbilstm] epoch 5/15 loss 0.3870 val AUC 0.4992
+    [cnnbilstm] epoch 6/15 loss 0.3681 val AUC 0.4744
+    [cnnbilstm] epoch 7/15 loss 0.3542 val AUC 0.5227
+    [cnnbilstm] epoch 8/15 loss 0.3442 val AUC 0.4763
+    [cnnbilstm] epoch 9/15 loss 0.3243 val AUC 0.5503
+    [cnnbilstm] epoch 10/15 loss 0.3100 val AUC 0.5444
+    [cnnbilstm] epoch 11/15 loss 0.3019 val AUC 0.5249
+    [cnnbilstm] epoch 12/15 loss 0.2964 val AUC 0.5305
+    [cnnbilstm] epoch 13/15 loss 0.2660 val AUC 0.5406
+    [cnnbilstm] epoch 14/15 loss 0.2517 val AUC 0.4938
+    [cnnbilstm] epoch 15/15 loss 0.2460 val AUC 0.5023
+  cnnbilstm: acc 0.6018 auc 0.6334 f1 0.5214
+
+[6/7] cnnbilstm_attn  (90,179 params)
+    [cnnbilstm_attn] epoch 1/15 loss 0.5431 val AUC 0.6772
+    [cnnbilstm_attn] epoch 2/15 loss 0.4119 val AUC 0.6714
+    [cnnbilstm_attn] epoch 3/15 loss 0.3747 val AUC 0.6794
+    [cnnbilstm_attn] epoch 4/15 loss 0.3494 val AUC 0.7155
+    [cnnbilstm_attn] epoch 5/15 loss 0.3276 val AUC 0.7095
+    [cnnbilstm_attn] epoch 6/15 loss 0.3164 val AUC 0.7282
+    [cnnbilstm_attn] epoch 7/15 loss 0.3122 val AUC 0.7536
+    [cnnbilstm_attn] epoch 8/15 loss 0.2886 val AUC 0.6983
+    [cnnbilstm_attn] epoch 9/15 loss 0.2828 val AUC 0.7521
+    [cnnbilstm_attn] epoch 10/15 loss 0.2513 val AUC 0.7271
+    [cnnbilstm_attn] epoch 11/15 loss 0.2412 val AUC 0.7562
+    [cnnbilstm_attn] epoch 12/15 loss 0.2315 val AUC 0.7510
+    [cnnbilstm_attn] epoch 13/15 loss 0.2254 val AUC 0.6902
+    [cnnbilstm_attn] epoch 14/15 loss 0.2155 val AUC 0.7058
+    [cnnbilstm_attn] epoch 15/15 loss 0.2065 val AUC 0.7645
+  cnnbilstm_attn: acc 0.6385 auc 0.5352 f1 0.2366
+
+[7/7] SleepApneaFusion (spectrogram ResNet18 + RR BiLSTM-Attn)  (11,540,035 params)
+    [fusion] epoch 1/15 loss 0.3502 val AUC 0.8115
+    [fusion] epoch 2/15 loss 0.2716 val AUC 0.7558
+    [fusion] epoch 3/15 loss 0.2319 val AUC 0.8141
+    [fusion] epoch 4/15 loss 0.2038 val AUC 0.7237
+    [fusion] epoch 5/15 loss 0.1800 val AUC 0.8489
+    [fusion] epoch 6/15 loss 0.1526 val AUC 0.8018
+    [fusion] epoch 7/15 loss 0.1340 val AUC 0.8145
+    [fusion] epoch 8/15 loss 0.1094 val AUC 0.7773
+    [fusion] epoch 9/15 loss 0.0881 val AUC 0.7731
+    [fusion] epoch 10/15 loss 0.0693 val AUC 0.7769
+    [fusion] epoch 11/15 loss 0.0724 val AUC 0.8453
+    [fusion] epoch 12/15 loss 0.0470 val AUC 0.8290
+    [fusion] epoch 13/15 loss 0.0682 val AUC 0.8417
+    [fusion] epoch 14/15 loss 0.0546 val AUC 0.8244
+    [fusion] epoch 15/15 loss 0.0502 val AUC 0.8308
+  fusion: acc 0.6731 auc 0.6608 f1 0.4045
+
+[OK] reports/comparison/MODEL_COMPARISON.md
+BEST: fusion (AUC 0.6608)
